@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1F3A2E">
+<title>Das Charlotte</title>
+<style>
+  :root {
+    --tanne: #1F3A2E;
+    --tanne-hell: #2E5242;
+    --creme: #FBF8F3;
+    --text: #1A2620;
+    --text-leise: #4A5A52;
+    --rose: #B76E79;
+    --rose-hell: #E8C9C3;
+    --fehler: #9E2B35;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    background: radial-gradient(circle at 50% 0%, var(--tanne-hell) 0%, var(--tanne) 60%);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--text);
+    -webkit-text-size-adjust: 100%;
+  }
+  .karte {
+    width: 100%;
+    max-width: 520px;
+    background: var(--creme);
+    border-radius: 20px;
+    padding: 36px 26px 32px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+    border-top: 5px solid var(--rose);
+  }
+  .logo { text-align: center; margin-bottom: 26px; }
+  .monogramm {
+    width: 64px; height: 64px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    border: 2px solid var(--rose);
+    display: flex; align-items: center; justify-content: center;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 34px;
+    color: var(--tanne);
+  }
+  .hotelname {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 26px;
+    color: var(--tanne);
+    letter-spacing: 0.02em;
+    margin: 0;
+    line-height: 1.2;
+  }
+  .unterzeile {
+    margin: 4px 0 0;
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-leise);
+  }
+  .trenner {
+    width: 60px; height: 2px;
+    background: var(--rose);
+    margin: 22px auto 0;
+    border-radius: 2px;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    font-size: 24px;
+    color: var(--tanne);
+    text-align: center;
+    margin: 0 0 8px;
+    line-height: 1.3;
+  }
+  .hinweis { text-align: center; color: var(--text-leise); margin: 0 0 24px; }
+  label {
+    display: block;
+    font-weight: 600;
+    color: var(--tanne);
+    margin-bottom: 8px;
+  }
+  input {
+    width: 100%;
+    font-size: 20px;
+    padding: 14px 16px;
+    border: 2px solid #9DB3A7;
+    border-radius: 12px;
+    background: #fff;
+    color: var(--text);
+    font-family: inherit;
+  }
+  input:focus {
+    outline: 3px solid var(--rose-hell);
+    outline-offset: 1px;
+    border-color: var(--tanne);
+  }
+  button {
+    width: 100%;
+    margin-top: 16px;
+    min-height: 54px;
+    font-size: 19px;
+    font-weight: 600;
+    font-family: inherit;
+    color: var(--creme);
+    background: var(--tanne);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  button:hover { background: var(--tanne-hell); }
+  button:disabled { opacity: 0.7; cursor: wait; }
+  .fehler {
+    min-height: 1.6em;
+    margin: 12px 0 0;
+    color: var(--fehler);
+    font-weight: 600;
+    text-align: center;
+  }
+  .wackeln { animation: wackeln 0.35s; }
+  @keyframes wackeln {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+  }
+  .nachricht {
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    font-size: 19px;
+    line-height: 1.7;
+    margin: 18px 0 0;
+  }
+  [hidden] { display: none !important; }
+  .einblenden { animation: einblenden 0.6s ease-out; }
+  @keyframes einblenden {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (max-width: 380px) {
+    .karte { padding: 28px 18px 26px; }
+    .hotelname { font-size: 23px; }
+  }
+</style>
+</head>
+<body>
+<main class="karte">
+  <div class="logo">
+    <div class="monogramm" aria-hidden="true">C</div>
+    <p class="hotelname">Das Charlotte</p>
+    <p class="unterzeile">Skin &amp; Spa Retreat</p>
+    <div class="trenner"></div>
+  </div>
+
+  <section id="sperre">
+    <h1>Eine Nachricht für dich</h1>
+    <p class="hinweis">Bitte gib dein Codewort ein.</p>
+    <form id="formular" autocomplete="off">
+      <label for="codewort">Codewort</label>
+      <input id="codewort" type="text" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" required>
+      <button id="knopf" type="submit">Nachricht öffnen</button>
+      <p id="fehler" class="fehler" role="alert" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section id="inhalt" hidden>
+    <h1>Für dich</h1>
+    <div id="nachricht" class="nachricht"></div>
+  </section>
+</main>
+
+<script>
+  // Verschlüsselte Nachricht (AES-GCM, Schlüssel aus dem Codewort abgeleitet).
+  // Erstellt mit "Nachricht-einfuegen.html" – hier nichts von Hand ändern.
+  const DATEN = "+P46TOLgfp+Q+S2y5YsU/Yqne7sb7BM8L2hvUrBRo3n8MjItj96d0ul2SMuEyXnhY8ElEOvp2BHx48+6uYeYQJkkV9m49/lINkRP+vIWttUm/p+9Q7jgdAiXosWyW0+kYv51iZTLP2o5ez9dDOzt04fmsZ0j1/nY9sFC9w0S3yKMXKcCdHfzA1uovUuqZz+Tv1p3uN6fL/Z8SVebHsPYPj4dloHWdjcOe0Aaw2uXbM+EuvkVKrxDJLpQGl6Mf+NSDmstJvhMZJqwcM57MdQ5S/hDyWneWKBel+GxFntarZGWxQ+kgQf6EIJG7y5b3MhubwGxUYSG4HUhjijvszi+FtQuger8Q9mij+Gf9fS1+xyvXMY67hciisLQgSEmsKCw8vNSQfbmOBONyCg7E9TBeNREwo+/JhOm9UzYxavf5P+7Y4GZHjmUHidaprBgv5MVOTYe97p9IULXqqdb5esIcrCBc/Q6pf1CM6T+g19Sa8KIKgOQB+2tVAfNHk7mfBzpCiEL6R3dLJajOatbUeKCyXMKi5/vzd0knobW65V/LCqY0Nt8yRKhePJYvSpPdpPjsH5f6Xkc0vizKpAEASDtJeCzbYnMJAUimk+VZJOwuyQe8DBNo2kE6GngpYL6UTfpWQr//sREZkNOjC7ulofUz0Zmp/3KUfi5Zt5OrvaelITK5hsMXt0FHSlTVZj0hdSs6WQhb3UzZrzbWL/8vp8xbPFa1Jmh1lz6srctN9UMbhM/OAWE1gDe/AXqi/1B+Qq1wOVNyif16tkIjOPRJXuayKSPGgcdZwETvuzf+RZt0FYJRQsPEXosEEHurMFewT8JXPP1EUxLQNkwOuStgplyNHaHqx6JVu4CJzNGToDiAxy+2kAq3+WIG2/EPbJOOwXYiIwVAV5MSUn4seZ65rH1b/EpxGnHowQ1I+GdpWg5fsxjER2sjXgH70JFgy9Nj5TT2ToMedJaLM8xwo7Hz4P6HJ2wARmweGKHwu8ET+oiHXbwNqxYCmTw0Wzvs01OihBVm+e2R7kh0VzhwS0PnTFNUxVCZE7aQcv/KC4B4NA1YfqOi7dcWoOoOcej2bwFs8uSyresJfnCzy8Im/3DHxZ1M7iad4K8hRJOtd0FEm0aIAFRcu4v0HUXfpHHg3PHxRdwRFFSvIKUyIbDVpTRfTqaVd3BgToN1HKIcphVMLQ4oIAZyYkp27lE5/RjJqQzBE8nU+lU8uBEbTRwv53hwzfnfhEG6RLKDXTRi8rms3+KVXWNi25Tv2JoQhxoOyS8gWe5kXduUpmeQvrIT6kmQfhPYz998/yVp+suGlsszq09ogSEcssBDoX3SRm9RICn9KMxrJmOU17TxxTUH0aRULYaMZ4BCWq5fjlSihR02DjCS5MacSx1hagh0WkHdPkjPQkyZKttwO9jJSj74mo9HZSzUBIuQs6gdQ1PFvdQ/tGgkOipqiiasPl8pHRf+23SR/RogZ0i0idUGHOIQe6rYrJISrzltFR/ZoXeTbJM3cOa5NUhyEPBp6RkVijC6Kt+eHE8Yn0CnokBE7zXyPuDPSKE6nw3+TkNPcem4H0W6ul7J2m+aF/lOoRAJtrAikPzB7QnvU0ioS3Q+2zntf4ZwRlFd86yvetBP59vpedjOrFUd9iSlV8jPifBpSdLqpxhlop1ti/A3jtdX1NvEsPq/I5tnmueilajRlUoPGH7nldH9gdp0Baq8VkSq70ky6vcH0i+jpBNDRXMeNzDetPdhOqReaJ3";
+
+  function normalisieren(wort) { return wort.trim().toLowerCase(); }
+
+  async function entschluesseln(wort) {
+    const roh = Uint8Array.from(atob(DATEN), z => z.charCodeAt(0));
+    const salz = roh.slice(0, 16), iv = roh.slice(16, 28), geheim = roh.slice(28);
+    const basis = await crypto.subtle.importKey("raw", new TextEncoder().encode(normalisieren(wort)), "PBKDF2", false, ["deriveKey"]);
+    const schluessel = await crypto.subtle.deriveKey(
+      { name: "PBKDF2", salt: salz, iterations: 250000, hash: "SHA-256" },
+      basis, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    const klartext = await crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, schluessel, geheim);
+    return new TextDecoder().decode(klartext);
+  }
+
+  const formular = document.getElementById("formular");
+  const feld = document.getElementById("codewort");
+  const knopf = document.getElementById("knopf");
+  const fehler = document.getElementById("fehler");
+
+  formular.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    fehler.textContent = "";
+    knopf.disabled = true;
+    knopf.textContent = "Einen Moment …";
+    try {
+      const text = await entschluesseln(feld.value);
+      document.getElementById("nachricht").textContent = text;
+      document.getElementById("sperre").hidden = true;
+      const inhalt = document.getElementById("inhalt");
+      inhalt.hidden = false;
+      inhalt.classList.add("einblenden");
+      window.scrollTo(0, 0);
+    } catch (err) {
+      fehler.textContent = "Das Codewort stimmt leider nicht.";
+      feld.classList.remove("wackeln");
+      void feld.offsetWidth;
+      feld.classList.add("wackeln");
+      feld.select();
+    } finally {
+      knopf.disabled = false;
+      knopf.textContent = "Nachricht öffnen";
+    }
+  });
+</script>
+</body>
+</html>
